@@ -1,0 +1,793 @@
+import React, { useState } from 'react';
+import { Monitor, Smartphone, Video, FileText, CheckCircle, ArrowRight, Menu, X, Shield, TrendingUp, Users, Phone, Aperture, Sparkles, Loader, Palette, Lightbulb } from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      {/* Navigation */}
+      <nav className="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-20 items-center">
+            <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => window.scrollTo(0,0)}>
+              {/* Logo */}
+              <div className="flex items-center gap-2">
+                <Aperture className="w-8 h-8 text-blue-700" strokeWidth={2} />
+                <span className="font-bold text-2xl tracking-tight text-slate-900 uppercase" style={{ fontFamily: 'serif' }}>MOMENT</span>
+              </div>
+            </div>
+            
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8 items-center">
+              <button onClick={() => scrollToSection('concept')} className="text-slate-600 hover:text-blue-700 font-medium transition-colors">コンセプト</button>
+              <button onClick={() => scrollToSection('services')} className="text-slate-600 hover:text-blue-700 font-medium transition-colors">サービス内容</button>
+              <button onClick={() => scrollToSection('plans')} className="text-slate-600 hover:text-blue-700 font-medium transition-colors">料金プラン</button>
+              <button onClick={() => scrollToSection('ai-tool')} className="text-slate-600 hover:text-blue-700 font-medium transition-colors flex items-center gap-1"><Sparkles size={16} className="text-amber-500"/> AIツール</button>
+              <button onClick={() => scrollToSection('contact')} className="bg-blue-700 text-white px-6 py-2.5 rounded hover:bg-blue-800 transition-all font-medium shadow-md hover:shadow-lg">
+                無料相談・お見積り
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button onClick={toggleMenu} className="text-slate-600 hover:text-blue-700 focus:outline-none">
+                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-slate-100 absolute w-full">
+            <div className="px-4 pt-2 pb-6 space-y-2 shadow-lg">
+              <button onClick={() => scrollToSection('concept')} className="block w-full text-left px-3 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-700 font-medium">コンセプト</button>
+              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-3 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-700 font-medium">サービス内容</button>
+              <button onClick={() => scrollToSection('plans')} className="block w-full text-left px-3 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-700 font-medium">料金プラン</button>
+              <button onClick={() => scrollToSection('ai-tool')} className="block w-full text-left px-3 py-3 text-slate-600 hover:bg-blue-50 hover:text-blue-700 font-medium flex items-center gap-2"><Sparkles size={16} className="text-amber-500"/> AIツール</button>
+              <button onClick={() => scrollToSection('contact')} className="block w-full text-center mt-4 bg-blue-700 text-white px-3 py-3 rounded font-medium">無料相談・お見積り</button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <header className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        {/* Background Image & Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80" 
+            alt="Modern Office Background" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-slate-900/90 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/50 via-blue-900/50 to-slate-900/80"></div>
+        </div>
+
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="lg:w-3/4">
+            <div className="inline-block px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-200 text-sm font-semibold mb-6 backdrop-blur-sm">
+              新規事業・起業家・個人事業主の方へ
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 tracking-tight">
+              起業のすべてを、<br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">ひとつの窓口で完結させる。</span>
+            </h1>
+            <p className="text-lg md:text-xl text-blue-100 mb-10 leading-relaxed max-w-2xl">
+              Webサイト、名刺、パンフレット、そして動画。<br className="hidden md:block"/>
+              バラバラの発注による手間とブランドのブレを解消し、<br className="hidden md:block"/>
+              あなたのビジネスの立ち上げを最速でサポートします。
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button onClick={() => scrollToSection('plans')} className="bg-white text-blue-900 px-8 py-4 rounded font-bold hover:bg-blue-50 transition-all shadow-lg flex items-center justify-center gap-2">
+                プランを見る <ArrowRight size={20} />
+              </button>
+              <button onClick={() => scrollToSection('contact')} className="border border-white/30 text-white px-8 py-4 rounded font-bold hover:bg-white/10 transition-all backdrop-blur-sm">
+                無料相談する
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Concept Section */}
+      <section id="concept" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">なぜ、ワンストップなのか？</h2>
+            <div className="w-16 h-1 bg-blue-700 mx-auto rounded-full"></div>
+            <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
+              成功するビジネスには「スピード」と「一貫性」が不可欠です。私たちはその両方を同時に実現します。
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-12 text-center md:text-left">
+            {/* Card 1: 窓口の一本化 */}
+            <div className="group bg-slate-50 rounded-lg border border-slate-100 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full">
+              <div className="h-48 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" 
+                  alt="親しみやすい打ち合わせ風景" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700 shrink-0">
+                    <Users size={20} />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">窓口の一本化</h3>
+                </div>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                  WebはA社、名刺はB社、動画はC社…そんな面倒なやり取りは不要です。私たちに連絡するだけで、すべての制作物がスムーズに進みます。
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: ブランドの一貫性 */}
+            <div className="group bg-slate-50 rounded-lg border border-slate-100 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full">
+              <div className="h-48 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=800&q=80" 
+                  alt="笑顔でデザイン資料を確認する様子" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700 shrink-0">
+                    <CheckCircle size={20} />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">ブランドの一貫性</h3>
+                </div>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                  媒体ごとにデザインやメッセージがバラバラになるのを防ぎます。統一された世界観で、顧客に信頼される強いブランドを構築します。
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3: 素材の効率活用 */}
+            <div className="group bg-slate-50 rounded-lg border border-slate-100 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full">
+              <div className="h-48 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80" 
+                  alt="タブレットやPCで素材を共有する様子" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700 shrink-0">
+                    <Monitor size={20} />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">素材の効率活用</h3>
+                </div>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                  動画で撮影した素材をWebやパンフレットにも流用。一度の準備で多角的な展開が可能になり、コストパフォーマンスが向上します。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">提供サービス</h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">
+              ビジネスの立ち上げに必要な4つの要素を、高品質かつスピーディーに提供します。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Service 1: Webサイト */}
+            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-1 transition-transform duration-300 group">
+              <div className="h-40 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                  alt="Webサイト制作イメージ" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 text-center pt-0">
+                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-700 -mt-6 relative z-20 border-4 border-white">
+                  <Monitor size={20} />
+                </div>
+                <h3 className="font-bold text-lg mb-2">Webサイト</h3>
+                <p className="text-sm text-slate-500">
+                  スマホ対応のモダンなデザイン。<br/>信頼感を高める公式サイト。
+                </p>
+              </div>
+            </div>
+
+            {/* Service 2: 名刺作成 */}
+            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-1 transition-transform duration-300 group">
+              <div className="h-40 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                {/* Updated Business Card Image */}
+                <img 
+                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" 
+                  alt="ブルーを基調とした名刺デザインのイメージ" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 text-center pt-0">
+                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-700 -mt-6 relative z-20 border-4 border-white">
+                  <Smartphone size={20} />
+                </div>
+                <h3 className="font-bold text-lg mb-2">名刺作成</h3>
+                <p className="text-sm text-slate-500">
+                  Webと統一されたデザイン。<br/>渡した瞬間に印象に残る一枚。
+                </p>
+              </div>
+            </div>
+
+            {/* Service 3: パンフレット */}
+            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-1 transition-transform duration-300 group">
+              <div className="h-40 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                {/* Updated Brochure Image */}
+                <img 
+                  src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=800&q=80" 
+                  alt="デザインされたパンフレットやカタログのイメージ" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 text-center pt-0">
+                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-700 -mt-6 relative z-20 border-4 border-white">
+                  <FileText size={20} />
+                </div>
+                <h3 className="font-bold text-lg mb-2">パンフレット</h3>
+                <p className="text-sm text-slate-500">
+                  営業活動を加速させる<br/>会社案内やサービス紹介資料。
+                </p>
+              </div>
+            </div>
+
+            {/* Service 4: 動画制作 */}
+            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-1 transition-transform duration-300 group">
+              <div className="h-40 overflow-hidden relative">
+                <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors z-10"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80" 
+                  alt="動画制作イメージ" 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 text-center pt-0">
+                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-700 -mt-6 relative z-20 border-4 border-white">
+                  <Video size={20} />
+                </div>
+                <h3 className="font-bold text-lg mb-2">動画制作</h3>
+                <p className="text-sm text-slate-500">
+                  SNSやWebで使える<br/>ショート動画や紹介ムービー。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Plans */}
+      <section id="plans" className="py-24 bg-white relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-bl-full -z-10 opacity-50"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-slate-50 rounded-tr-full -z-10 opacity-50"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">料金プラン</h2>
+            <p className="text-slate-600">
+              お客様の事業フェーズに合わせた、わかりやすい2つのパッケージプラン。
+            </p>
+          </div>
+
+          <div className="flex flex-col lg:flex-row justify-center gap-8 items-start max-w-5xl mx-auto">
+            
+            {/* Light Plan */}
+            <div className="w-full lg:w-5/12 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="p-8">
+                <div className="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded text-sm font-semibold mb-4">
+                  個人事業主・副業向け
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">ライトパック</h3>
+                <div className="text-4xl font-bold text-blue-700 mb-1">
+                  <span className="text-lg text-slate-500 font-normal">¥</span>15<span className="text-lg text-slate-500 font-normal">万</span>〜
+                </div>
+                <p className="text-slate-500 text-sm mb-6">制作期間目安: 約1ヶ月</p>
+                <p className="text-slate-600 mb-8 border-b border-slate-100 pb-6">
+                  まずは形にしたい、名刺代わりのWebサイトが欲しい方に最適です。
+                </p>
+
+                <ul className="space-y-4 mb-8">
+                  <li className="flex items-start">
+                    <CheckCircle className="text-blue-500 mr-3 shrink-0" size={20} />
+                    <div>
+                      <span className="font-bold text-slate-800">1ページ Webサイト</span>
+                      <p className="text-xs text-slate-500 mt-0.5">LP形式・お問い合わせフォーム付</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="text-blue-500 mr-3 shrink-0" size={20} />
+                    <div>
+                      <span className="font-bold text-slate-800">名刺デザイン</span>
+                      <p className="text-xs text-slate-500 mt-0.5">オリジナルデザイン1案</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="text-blue-500 mr-3 shrink-0" size={20} />
+                    <div>
+                      <span className="font-bold text-slate-800">チラシ作成</span>
+                      <p className="text-xs text-slate-500 mt-0.5">A4片面（挨拶・サービス紹介）</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <button onClick={() => scrollToSection('contact')} className="w-full bg-slate-800 text-white py-3 rounded-lg font-bold hover:bg-slate-700 transition-colors">
+                  このプランで相談する
+                </button>
+              </div>
+            </div>
+
+            {/* Standard Plan */}
+            <div className="w-full lg:w-5/12 bg-white rounded-xl shadow-xl border-2 border-blue-600 overflow-hidden relative transform lg:-translate-y-4">
+              <div className="bg-blue-600 text-white text-center py-2 text-sm font-bold tracking-wider">
+                おすすめ・人気No.1
+              </div>
+              <div className="p-8">
+                <div className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded text-sm font-semibold mb-4">
+                  新規事業・法人化向け
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">スタンダードパック</h3>
+                <div className="text-4xl font-bold text-blue-700 mb-1">
+                  <span className="text-lg text-slate-500 font-normal">¥</span>35<span className="text-lg text-slate-500 font-normal">万</span>〜
+                </div>
+                <p className="text-slate-500 text-sm mb-6">制作期間目安: 約2ヶ月</p>
+                <p className="text-slate-600 mb-8 border-b border-slate-100 pb-6">
+                  Web、紙、動画のフルセット。信頼性を重視する企業のスタートダッシュに。
+                </p>
+
+                <ul className="space-y-4 mb-8">
+                  <li className="flex items-start">
+                    <div className="bg-blue-100 p-1 rounded-full mr-3 text-blue-700">
+                      <CheckCircle size={16} />
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-800">5〜8ページ 公式サイト</span>
+                      <p className="text-xs text-slate-500 mt-0.5">会社概要・サービス詳細・ブログ機能等</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="bg-blue-100 p-1 rounded-full mr-3 text-blue-700">
+                      <CheckCircle size={16} />
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-800">名刺デザイン ＋ 印刷</span>
+                      <p className="text-xs text-slate-500 mt-0.5">100枚印刷代行込み</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="bg-blue-100 p-1 rounded-full mr-3 text-blue-700">
+                      <CheckCircle size={16} />
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-800">パンフレット作成</span>
+                      <p className="text-xs text-slate-500 mt-0.5">3つ折り または A4両面</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="bg-blue-100 p-1 rounded-full mr-3 text-blue-700">
+                      <CheckCircle size={16} />
+                    </div>
+                    <div className="bg-blue-50 px-2 py-1 rounded w-full">
+                      <span className="font-bold text-blue-900">紹介動画制作</span>
+                      <p className="text-xs text-blue-700 mt-0.5">30〜60秒の自己紹介・サービス紹介</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <button onClick={() => scrollToSection('contact')} className="w-full bg-blue-700 text-white py-4 rounded-lg font-bold hover:bg-blue-800 transition-colors shadow-lg">
+                  このプランで相談する
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Subscription Section */}
+      <section id="subscription" className="py-24 bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-block px-3 py-1 bg-blue-500 rounded text-xs font-bold mb-6 tracking-wide text-white">
+                月額会員サービス
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                「作りっぱなし」にしない。<br/>
+                あなたのビジネスの<br/>
+                <span className="text-blue-400">社外パートナー</span>になります。
+              </h2>
+              <p className="text-slate-300 text-lg mb-8 leading-relaxed">
+                Webサイトの更新、名刺の追加、急なキャンペーン動画の作成など、
+                日々の業務で発生するクリエイティブな課題を月額定額でサポートします。
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="bg-blue-800/50 p-3 h-fit rounded-lg">
+                    <Shield className="text-blue-300" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-xl mb-2">守りのサポート</h4>
+                    <p className="text-slate-400 text-sm">
+                      サイト保守、修正対応、ドメイン管理、データ保管。<br/>
+                      面倒な管理業務をすべて代行します。
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="bg-blue-800/50 p-3 h-fit rounded-lg">
+                    <TrendingUp className="text-blue-300" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-xl mb-2">攻めのサポート</h4>
+                    <p className="text-slate-400 text-sm">
+                      SNS用ショート動画の定期制作、ブログ更新代行。<br/>
+                      集客を加速させる施策を継続的に実施します。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700 shadow-2xl">
+              <h3 className="text-center font-bold text-xl mb-6 border-b border-slate-700 pb-4">サブスクリプション会員特典</h3>
+              <ul className="space-y-4 text-sm md:text-base">
+                <li className="flex items-center gap-3">
+                  <CheckCircle className="text-blue-400" size={20} />
+                  <span>元データの無料管理・保管</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle className="text-blue-400" size={20} />
+                  <span>チャットでの無制限相談</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle className="text-blue-400" size={20} />
+                  <span>優先的な納期対応</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle className="text-blue-400" size={20} />
+                  <span>各種制作物の割引適用</span>
+                </li>
+              </ul>
+              <div className="mt-8 text-center bg-slate-700/50 rounded-lg p-4">
+                <p className="text-xs text-slate-400 mb-1">月額プラン目安</p>
+                <p className="text-2xl font-bold">¥5,000 〜 ¥100,000</p>
+                <p className="text-xs text-slate-400 mt-2">※サポート内容に応じてお見積り</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Branding Tool Section */}
+      <AIBrandingSection />
+
+      {/* CTA / Contact Section */}
+      <section id="contact" className="py-24 bg-blue-50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">無料相談・お見積り</h2>
+            <p className="text-slate-600">
+              まずはあなたの事業についてお聞かせください。<br/>
+              最適なプランをご提案させていただきます。
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">お名前</label>
+                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="山田 太郎" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">貴社名・屋号（予定含む）</label>
+                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="株式会社〇〇" />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">メールアドレス</label>
+                <input type="email" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="sample@example.com" />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">ご興味のあるプラン</label>
+                <select className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all">
+                  <option>選択してください</option>
+                  <option>ライトパック（Web1P+名刺+チラシ）</option>
+                  <option>スタンダードパック（Web数P+名刺+パンフ+動画）</option>
+                  <option>サブスクリプションについて</option>
+                  <option>まずは相談したい</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">お問い合わせ内容</label>
+                <textarea rows="4" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="事業立ち上げの時期や、特に重視したいポイントなどをご記入ください"></textarea>
+              </div>
+
+              <button type="button" className="w-full bg-blue-700 text-white font-bold py-4 rounded-lg hover:bg-blue-800 transition-colors shadow-md flex items-center justify-center gap-2">
+                送信する <ArrowRight size={20} />
+              </button>
+            </form>
+            <p className="text-center text-xs text-slate-400 mt-6">
+              ※ 送信後、24時間以内に担当者よりご連絡いたします。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-2 mb-4 text-white">
+                <Aperture className="text-blue-600" size={24} />
+                <span className="font-bold text-xl tracking-tight uppercase" style={{ fontFamily: 'serif' }}>MOMENT</span>
+              </div>
+              <p className="text-sm leading-relaxed mb-4">
+                個人事業主・起業家のためのトータルクリエイティブパートナー。<br/>
+                Web、印刷、動画制作をワンストップで提供し、<br/>
+                あなたのビジネスの成功をサポートします。
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="text-white font-bold mb-4">Service</h4>
+              <ul className="space-y-2 text-sm">
+                <li><button onClick={() => scrollToSection('plans')} className="hover:text-blue-400">ライトパック</button></li>
+                <li><button onClick={() => scrollToSection('plans')} className="hover:text-blue-400">スタンダードパック</button></li>
+                <li><button onClick={() => scrollToSection('subscription')} className="hover:text-blue-400">継続支援サブスク</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white font-bold mb-4">Contact</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2"><Phone size={16}/> 070-2625-1975</li>
+                <li>平日 10:00 - 18:00</li>
+                <li>お問い合わせフォームは24時間受付中</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-800 pt-8 flex justify-center items-center text-sm">
+            <div className="flex gap-4">
+              <a href="#" className="hover:text-white">プライバシーポリシー</a>
+              <a href="#" className="hover:text-white">特定商取引法に基づく表記</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+// AI Branding Tool Component
+const AIBrandingSection = () => {
+  const [activeTab, setActiveTab] = useState('catchcopy'); // 'catchcopy' or 'brand'
+  const [input, setInput] = useState('');
+  const [result, setResult] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const generateContent = async () => {
+    if (!input.trim()) return;
+    
+    setIsLoading(true);
+    setResult('');
+    setError('');
+
+    try {
+      const apiKey = ""; // Runtime Environment will provide this
+      const model = "gemini-2.5-flash-preview-09-2025";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+      let prompt = "";
+      if (activeTab === 'catchcopy') {
+        prompt = `
+          あなたはプロのコピーライターです。
+          以下の事業内容に基づいて、魅力的で印象に残る日本語のキャッチコピーを3つ提案してください。
+          ターゲットは個人事業主や新規起業家です。
+          
+          事業内容: ${input}
+          
+          出力形式:
+          1. [キャッチコピー1]
+          - [簡単な解説]
+          2. [キャッチコピー2]
+          - [簡単な解説]
+          3. [キャッチコピー3]
+          - [簡単な解説]
+        `;
+      } else {
+        prompt = `
+          あなたはプロのアートディレクターです。
+          以下の事業内容に基づいて、そのブランドに最適な「カラーパレット」と「デザインの雰囲気（キーワード）」を提案してください。
+          
+          事業内容: ${input}
+          
+          出力形式:
+          【おすすめカラー】
+          - メインカラー: [色名] (Hexコード) - [理由]
+          - アクセントカラー: [色名] (Hexコード) - [理由]
+          
+          【デザインキーワード】
+          - [キーワード1], [キーワード2], [キーワード3]
+          
+          【アドバイス】
+          [一言アドバイス]
+        `;
+      }
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+        }),
+      });
+
+      if (!response.ok) throw new Error('Generation failed');
+
+      const data = await response.json();
+      const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      
+      if (generatedText) {
+        setResult(generatedText);
+      } else {
+        throw new Error('No result generated');
+      }
+    } catch (err) {
+      console.error(err);
+      setError('申し訳ありません。生成中にエラーが発生しました。もう一度お試しください。');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <section id="ai-tool" className="py-24 bg-gradient-to-br from-indigo-50 via-white to-blue-50 relative overflow-hidden">
+      {/* Abstract Background Shapes */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+        <div className="absolute top-20 left-10 w-64 h-64 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-20 right-10 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-20 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold mb-4 tracking-wide">
+            <Sparkles size={14} /> Gemini API 搭載
+          </div>
+          <h2 className="text-3xl font-bold text-slate-900 mb-4">
+            AI ブランド・アシスタント <span className="text-sm font-normal text-slate-500 align-middle ml-2">(Beta)</span>
+          </h2>
+          <p className="text-slate-600 max-w-2xl mx-auto">
+            「キャッチコピーが思いつかない」「どんな色が合うかわからない」<br/>
+            そんな悩み、AIが数秒で解決のヒントを出します。もちろん無料です。
+          </p>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+          {/* Tabs */}
+          <div className="flex border-b border-slate-100">
+            <button 
+              onClick={() => { setActiveTab('catchcopy'); setResult(''); setInput(''); }}
+              className={`flex-1 py-4 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${activeTab === 'catchcopy' ? 'bg-white text-blue-700 border-b-2 border-blue-700' : 'bg-slate-50 text-slate-500 hover:text-slate-700'}`}
+            >
+              <Lightbulb size={18} /> キャッチコピー生成
+            </button>
+            <button 
+              onClick={() => { setActiveTab('brand'); setResult(''); setInput(''); }}
+              className={`flex-1 py-4 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${activeTab === 'brand' ? 'bg-white text-purple-700 border-b-2 border-purple-700' : 'bg-slate-50 text-slate-500 hover:text-slate-700'}`}
+            >
+              <Palette size={18} /> ブランドカラー診断
+            </button>
+          </div>
+
+          <div className="p-8">
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                {activeTab === 'catchcopy' ? '事業内容やサービス名を教えてください' : 'どんな事業・サービスですか？'}
+              </label>
+              <div className="relative">
+                <textarea 
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all h-32 resize-none"
+                  placeholder={activeTab === 'catchcopy' 
+                    ? "例: 「MOMENT」という、起業家向けにWeb・名刺・動画をまとめて制作するサービス" 
+                    : "例: 30代女性向けのオーガニックカフェ。落ち着いた雰囲気で、週末にゆっくり過ごせるお店にしたい。"}
+                />
+                <div className="absolute bottom-3 right-3 text-xs text-slate-400">Powered by Gemini</div>
+              </div>
+            </div>
+
+            <button 
+              onClick={generateContent}
+              disabled={isLoading || !input.trim()}
+              className={`w-full py-3 rounded-lg font-bold text-white flex items-center justify-center gap-2 transition-all shadow-md ${
+                isLoading 
+                  ? 'bg-slate-400 cursor-not-allowed' 
+                  : activeTab === 'catchcopy' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.01]' : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:shadow-lg hover:scale-[1.01]'
+              }`}
+            >
+              {isLoading ? (
+                <><Loader className="animate-spin" size={20} /> AIが考え中...</>
+              ) : (
+                <><Sparkles size={20} /> {activeTab === 'catchcopy' ? 'キャッチコピーをつくる ✨' : 'ブランドカラーを診断する ✨'}</>
+              )}
+            </button>
+
+            {error && (
+              <div className="mt-4 p-4 bg-red-50 text-red-600 text-sm rounded-lg">
+                {error}
+              </div>
+            )}
+
+            {/* Result Display */}
+            {result && (
+              <div className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className={`w-2 h-8 rounded-full ${activeTab === 'catchcopy' ? 'bg-blue-500' : 'bg-purple-500'}`}></div>
+                  <h3 className="font-bold text-slate-900">AIからの提案</h3>
+                </div>
+                <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap font-medium">
+                  {result}
+                </div>
+                <div className="mt-4 text-center">
+                  <p className="text-sm text-slate-500 mb-2">この結果を元に、プロのデザイナーがさらに磨き上げます。</p>
+                  <button onClick={() => document.getElementById('contact').scrollIntoView({behavior: 'smooth'})} className="text-blue-700 font-bold hover:underline text-sm">
+                    まずは無料相談で詳しく話す &rarr;
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default App;
