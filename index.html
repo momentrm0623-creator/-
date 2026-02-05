@@ -3,6 +3,15 @@ import { Monitor, Smartphone, Video, FileText, CheckCircle, ArrowRight, Menu, X,
 
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
+  // フォームの状態管理を追加
+  const [formData, setFormData] = useState({
+    name: '',
+    company: '',
+    email: '',
+    plan: '選択してください',
+    message: ''
+  });
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -14,6 +23,36 @@ const App = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     }
     setIsMenuOpen(false);
+  };
+
+  // フォームの入力ハンドラ
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // 送信ハンドラ（メーラー起動）
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    const subject = encodeURIComponent(`【お問い合わせ】${formData.name}様より`);
+    const body = encodeURIComponent(`
+--------------------------------------------------
+お名前: ${formData.name}
+貴社名・屋号: ${formData.company}
+メールアドレス: ${formData.email}
+ご興味のあるプラン: ${formData.plan}
+--------------------------------------------------
+
+【お問い合わせ内容】
+${formData.message}
+    `.trim());
+
+    // 指定のアドレスへメールを作成
+    window.location.href = `mailto:moment.r.m0623@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -509,26 +548,54 @@ const App = () => {
           </div>
 
           <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">お名前</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="山田 太郎" />
+                  <input 
+                    type="text" 
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                    placeholder="山田 太郎" 
+                    required
+                  />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">貴社名・屋号（予定含む）</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="株式会社〇〇" />
+                  <input 
+                    type="text" 
+                    name="company"
+                    value={formData.company}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                    placeholder="株式会社〇〇" 
+                  />
                 </div>
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">メールアドレス</label>
-                <input type="email" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="sample@example.com" />
+                <input 
+                  type="email" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                  placeholder="sample@example.com" 
+                  required
+                />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">ご興味のあるプラン</label>
-                <select className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all">
+                <select 
+                  name="plan"
+                  value={formData.plan}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                >
                   <option>選択してください</option>
                   <option>ライトパック（Web1P+名刺+チラシ）</option>
                   <option>スタンダードパック（Web数P+名刺+パンフ+動画）</option>
@@ -539,15 +606,23 @@ const App = () => {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">お問い合わせ内容</label>
-                <textarea rows="4" className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="事業立ち上げの時期や、特に重視したいポイントなどをご記入ください"></textarea>
+                <textarea 
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows="4" 
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                  placeholder="事業立ち上げの時期や、特に重視したいポイントなどをご記入ください"
+                  required
+                ></textarea>
               </div>
 
-              <button type="button" className="w-full bg-blue-700 text-white font-bold py-4 rounded-lg hover:bg-blue-800 transition-colors shadow-md flex items-center justify-center gap-2">
+              <button type="submit" className="w-full bg-blue-700 text-white font-bold py-4 rounded-lg hover:bg-blue-800 transition-colors shadow-md flex items-center justify-center gap-2">
                 送信する <ArrowRight size={20} />
               </button>
             </form>
             <p className="text-center text-xs text-slate-400 mt-6">
-              ※ 送信後、24時間以内に担当者よりご連絡いたします。
+              ※ 送信ボタンを押すとメールソフトが起動します。
             </p>
           </div>
         </div>
